@@ -1,0 +1,34 @@
+#!/usr/bin/env php
+<?php
+
+// System libcurl on this host is too old for some upstreams (Cloudflare-fingerprinted).
+// If a newer libcurl exists at /home/linuxbrew/.linuxbrew/opt/curl, re-exec with it preloaded.
+(static function (): void {
+    $brewCurl = '/home/linuxbrew/.linuxbrew/opt/curl/lib';
+    if (getenv('SF_LIBCURL_BOOTSTRAPPED') === '1' || !is_dir($brewCurl)) {
+        return;
+    }
+    putenv('SF_LIBCURL_BOOTSTRAPPED=1');
+    $ld = $brewCurl . ':/home/linuxbrew/.linuxbrew/lib' . (getenv('LD_LIBRARY_PATH') ? ':' . getenv('LD_LIBRARY_PATH') : '');
+    putenv('LD_LIBRARY_PATH=' . $ld);
+    pcntl_exec(PHP_BINARY, array_merge([__FILE__], array_slice($_SERVER['argv'], 1)));
+})();
+
+use App\Kernel;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+
+if (!is_dir(dirname(__DIR__).'/vendor')) {
+    throw new LogicException('Dependencies are missing. Try running "composer install".');
+}
+
+if (!is_file(dirname(__DIR__).'/vendor/autoload_runtime.php')) {
+    throw new LogicException('Symfony Runtime is missing. Try running "composer require symfony/runtime".');
+}
+
+require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
+
+return function (array $context) {
+    $kernel = new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
+
+    return new Application($kernel);
+};

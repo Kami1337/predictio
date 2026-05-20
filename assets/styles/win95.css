@@ -1,0 +1,554 @@
+/* Windows 95 Theme */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #008080 !important;
+}
+
+body {
+  background-color: #008080 !important;
+  color: #000000;
+  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+  font-size: 13px;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.5;
+}
+
+/* Windows 95 Button Style */
+button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+a.btn,
+.btn {
+  background-color: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  padding: 6px 14px;
+  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+  text-decoration: none;
+  transition: none;
+  line-height: 1;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+input[type="reset"]:active,
+a.btn:active,
+.btn:active {
+  border-color: #808080 #dfdfdf #dfdfdf #808080;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover {
+  background-color: #c0c0c0;
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+input[type="reset"]:active {
+  background-color: #c0c0c0;
+}
+
+/* Text Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid;
+  border-color: #808080 #dfdfdf #dfdfdf #808080;
+  padding: 4px 5px;
+  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: #c0c0c0;
+  color: #808080;
+  cursor: not-allowed;
+}
+
+/* Window/Panel */
+.window,
+.panel,
+.card {
+  background-color: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  box-shadow: 1px 1px 0 #dfdfdf inset, 1px 1px 0 #000000;
+}
+
+/* Window Title Bar */
+.window-title,
+.title-bar {
+  background: linear-gradient(to right, #000080, #1084d7);
+  color: #ffffff;
+  padding: 2px 2px 2px 2px;
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid;
+  border-color: #dfdfdf #000000 #000000 #dfdfdf;
+}
+
+.window-title-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.window-body {
+  padding: 2px;
+  background-color: #c0c0c0;
+}
+
+/* Taskbar */
+.taskbar {
+  background-color: #c0c0c0;
+  border-top: 2px solid #dfdfdf;
+  border-bottom: 1px solid #808080;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 32px;
+  z-index: 1000;
+}
+
+.taskbar-start {
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  padding: 2px 4px;
+  background: linear-gradient(90deg, #600000 0%, #000000 100%);
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+
+.taskbar-start:active {
+  border-color: #808080 #dfdfdf #dfdfdf #808080;
+}
+
+.taskbar-time {
+  margin-left: auto;
+  border: 2px solid;
+  border-color: #808080 #dfdfdf #dfdfdf #808080;
+  padding: 2px 4px;
+  background-color: #c0c0c0;
+}
+
+body {
+  padding-bottom: 32px;
+}
+
+/* Heading/Labels */
+h1, h2, h3, h4, h5, h6 {
+  color: #000000;
+  font-weight: bold;
+  margin: 4px 0;
+}
+
+h1 {
+  font-size: 20px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+label {
+  color: #000000;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Alert/Messages */
+.alert,
+[role="alert"] {
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  padding: 4px;
+  background-color: #c0c0c0;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.alert-error,
+.alert-warning,
+.alert-success,
+.alert-info {
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  padding: 4px;
+  background-color: #c0c0c0;
+}
+
+/* Table */
+table {
+  border-collapse: collapse;
+  background-color: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  width: 100%;
+  font-size: 13px;
+}
+
+thead {
+  background-color: #c0c0c0;
+  border-bottom: 2px solid #dfdfdf;
+}
+
+th {
+  padding: 3px 4px;
+  text-align: left;
+  border-right: 1px solid #dfdfdf;
+  border-bottom: 1px solid #000000;
+  font-weight: bold;
+  color: #000000;
+  background: linear-gradient(180deg, #dfdfdf 0%, #c0c0c0 100%);
+}
+
+td {
+  padding: 2px 4px;
+  border-right: 1px solid #dfdfdf;
+  border-bottom: 1px solid #dfdfdf;
+  color: #000000;
+  background-color: #ffffff;
+}
+
+tbody tr {
+  background-color: #ffffff;
+}
+
+tbody tr:hover {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+tbody tr:hover td {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+/* Links */
+a {
+  color: #0000ff;
+  text-decoration: underline;
+  cursor: pointer;
+  outline: none;
+}
+
+a:visited {
+  color: #800080;
+}
+
+a:active {
+  color: #ff0000;
+}
+
+a.btn,
+.btn {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* Navigation Bar */
+nav,
+.navbar,
+.header,
+header {
+  background-color: #c0c0c0;
+  border-bottom: 2px solid #dfdfdf;
+  border-top: 2px solid #dfdfdf;
+  padding: 0px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0 !important;
+  margin-top: 0 !important;
+  height: auto;
+}
+
+nav a,
+.navbar a {
+  margin: 2px 4px;
+  padding: 2px 4px;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 4px;
+}
+
+/* Modal/Dialog */
+.modal,
+.dialog,
+.modal-content {
+  background-color: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  box-shadow: 1px 1px 0 #dfdfdf, 1px 1px 0 #000000 inset, 2px 2px 0 #808080, 2px 2px 0 #808080 inset;
+}
+
+.modal-header {
+  background: linear-gradient(to right, #000080, #1084d7);
+  color: #ffffff;
+  padding: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #000000;
+}
+
+.modal-body {
+  padding: 4px;
+  background-color: #c0c0c0;
+}
+
+.modal-footer {
+  padding: 4px;
+  background-color: #c0c0c0;
+  border-top: 1px solid #dfdfdf;
+  text-align: right;
+}
+
+/* Status Bar */
+.status-bar {
+  background-color: #c0c0c0;
+  border-top: 1px solid #dfdfdf;
+  padding: 2px;
+  display: flex;
+  gap: 1px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.status-bar-field {
+  flex: 1;
+  border: 2px solid;
+  border-color: #808080 #dfdfdf #dfdfdf #808080;
+  padding: 2px 4px;
+  background-color: #c0c0c0;
+  color: #000000;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #dfdfdf;
+  background-color: #c0c0c0;
+}
+
+.tab {
+  padding: 4px 16px;
+  margin-right: 2px;
+  background-color: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #000080 #000080 #dfdfdf;
+  border-bottom: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tab.active {
+  background-color: #c0c0c0;
+  border-color: #dfdfdf #000000 #000000 #dfdfdf;
+  border-bottom: 2px solid #c0c0c0;
+}
+
+.tab-content {
+  display: none;
+  padding: 4px;
+  background-color: #c0c0c0;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Fieldset */
+fieldset {
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  margin: 4px 0;
+  padding: 4px;
+  background-color: #c0c0c0;
+}
+
+legend {
+  background-color: #c0c0c0;
+  padding: 0 4px;
+  color: #000000;
+  font-weight: bold;
+}
+
+/* Scrollbars (CSS styling for modern browsers) */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #c0c0c0;
+  border-top: 1px solid #dfdfdf;
+  border-left: 1px solid #dfdfdf;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  min-height: 40px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #c0c0c0;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: #c0c0c0;
+}
+
+::-webkit-scrollbar-button {
+  background-color: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Specific Layout */
+.container {
+  background-color: #008080;
+  padding: 8px;
+}
+
+.row {
+  margin-bottom: 4px;
+}
+
+.col {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+/* Utilities */
+.hidden {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Additional Polish */
+body > * {
+  color: #000000;
+}
+
+strong {
+  font-weight: bold;
+  color: #000000;
+}
+
+small, .small {
+  font-size: 12px;
+}
+
+/* Ensure proper spacing */
+p {
+  margin-bottom: 4px;
+}
+
+/* List Styling */
+ul, ol {
+  margin-left: 20px;
+  margin-bottom: 4px;
+}
+
+li {
+  margin-bottom: 2px;
+}
+
+/* Ensure checkboxes and radio buttons have proper styling */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 13px;
+  height: 13px;
+  cursor: pointer;
+  border: 2px solid;
+  border-color: #808080 #dfdfdf #dfdfdf #808080;
+  background-color: #c0c0c0;
+  vertical-align: middle;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background-color: #c0c0c0;
+}
+
+
+
+
+
+
+
+
+
+

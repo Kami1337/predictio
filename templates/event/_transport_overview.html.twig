@@ -1,0 +1,18 @@
+{% if error is not null %}
+    <div class="flex items-start gap-3 p-4 bg-red-50 rounded-xl border border-red-200">
+        <span class="text-lg mt-0.5">⚠️</span>
+        <p class="text-xs text-red-600 font-mono break-all">{{ error }}</p>
+    </div>
+
+{% elseif overview is null %}
+    <p class="text-sm text-gray-400 italic">No overview available.</p>
+
+{% else %}
+    <div class="flex gap-4">
+        <div class="shrink-0 w-9 h-9 rounded-full bg-brand-accent/15 flex items-center justify-center text-lg">🤖</div>
+        <div>
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Claude · Transportation snapshot</p>
+            <p class="text-sm text-gray-700 leading-relaxed">{{ overview }}</p>
+        </div>
+    </div>
+{% endif %}

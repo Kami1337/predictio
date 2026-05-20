@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "12go": {
+      "type": "http",
+      "url": "https://mcp.12go.asia/mcp"
+    }
+  }
+}

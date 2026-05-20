@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Predictio Dashboard{% endblock %}</title>
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {% endblock %}
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+        <script defer src="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.js"></script>
+    {% endblock %}
+</head>
+<body class="bg-gradient-brand-subtle bg-gradient-mesh min-h-screen">
+<!-- Navigation Bar -->
+{% set current_route = app.request.attributes.get('_route') %}
+<nav class="bg-brand-primary/95 backdrop-blur-md border-b border-brand-secondary/50 px-4 lg:px-6 py-3 shadow-lg sticky top-0 z-50">
+    <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
+        <div class="flex items-center gap-6">
+            <a href="{{ path('dashboard_home') }}" class="flex items-center hover:opacity-80 transition-opacity duration-200">
+                <img src="{{ asset('images/logo.svg') }}" alt="Predictio" class="h-11 w-auto">
+            </a>
+            <div class="md:flex items-center gap-1">
+                <a href="{{ path('dashboard_events') }}" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 {{ current_route == 'dashboard_events' ? 'bg-brand-accent text-white shadow-md' : 'text-brand-light/90 hover:bg-brand-secondary/50 hover:text-white' }}">
+                    Events
+                </a>
+                <a href="{{ path('missing_routes') }}" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 {{ current_route == 'missing_routes' ? 'bg-brand-accent text-white shadow-md' : 'text-brand-light/90 hover:bg-brand-secondary/50 hover:text-white' }}">
+                    Missing Routes
+                </a>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            {% if app.user %}
+                <span class="text-sm text-brand-light/80">{{ app.user.userIdentifier }}</span>
+                <a href="{{ path('app_logout') }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-brand-accent hover:bg-brand-secondary text-white text-sm font-medium transition-all duration-300 shadow-md hover:shadow-glow hover:scale-105">
+                    Logout
+                </a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-brand-accent hover:bg-brand-secondary text-white text-sm font-medium transition-all duration-300 shadow-md hover:shadow-glow hover:scale-105">
+                    Login
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block body %}{% endblock %}
+    </div>
+</main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

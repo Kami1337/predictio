@@ -1,0 +1,250 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.eventName ?? 'Event #' ~ event.id }}{% endblock %}
+
+{% block body %}
+
+    {# ── Hero header ── #}
+    <div class="relative mb-8 rounded-3xl overflow-hidden bg-gradient-to-br from-brand-primary via-brand-secondary to-brand-accent shadow-2xl px-8 py-10 text-white">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent pointer-events-none"></div>
+        <div class="relative z-10">
+            <a href="{{ path('dashboard_events') }}" class="inline-flex items-center gap-1 text-white/70 hover:text-white text-sm mb-4 transition-colors duration-200">
+                ← Back to Events
+            </a>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-3 leading-tight drop-shadow-lg text-white">
+                🎟️ {{ event.eventName }}
+            </h1>
+            <p class="text-white/80 text-lg">
+                {{ event.startDatetime|date('l, F j, Y') }}
+                <span class="mx-2 opacity-60">·</span>
+                {{ event.startDatetime|date('H:i') }}
+            </p>
+        </div>
+    </div>
+
+    {# ── Quick-stat chips ── #}
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border-l-4 border-brand-primary flex items-center gap-4">
+            <span class="text-3xl">👥</span>
+            <div>
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Projected Attendance</p>
+                <p class="text-2xl font-extrabold text-brand-primary">
+                    {{ event.projectedAttendance is not null ? event.projectedAttendance|number_format : '—' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border-l-4 border-brand-accent flex items-center gap-4">
+            <span class="text-3xl">🏷️</span>
+            <div>
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Category</p>
+                <p class="text-2xl font-extrabold text-brand-accent">{{ event.eventCategory.name }}</p>
+            </div>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border-l-4 border-brand-secondary flex items-center gap-4">
+            <span class="text-3xl">📡</span>
+            <div>
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Provider</p>
+                <p class="text-2xl font-extrabold text-brand-secondary">{{ event.provider.providerName }}</p>
+            </div>
+        </div>
+    </div>
+
+    {# ── Map ── #}
+    <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-glass overflow-hidden border border-brand-light/30 mb-8">
+        <div class="bg-gradient-brand px-6 py-4 flex items-center gap-3">
+            <span class="text-xl">🗺️</span>
+            <h2 class="text-lg font-bold text-white">Venue Location</h2>
+            <span class="ml-auto text-white/70 text-sm">{{ event.location.locationName }}</span>
+        </div>
+        {{ ux_map(map, {'style': 'height: 460px; width: 100%; border: none;'}) }}
+    </div>
+
+    {# ── Ticket sales estimation (right after map, alongside category/provider context) ── #}
+    <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-glass overflow-hidden border border-brand-light/30 mb-8">
+        <div class="bg-gradient-brand px-6 py-4 flex items-center gap-3">
+            <span class="text-xl">🎫</span>
+            <h2 class="text-lg font-bold text-white">Ticket Sales Estimation</h2>
+            <span class="ml-auto inline-flex items-center gap-1.5 text-white/60 text-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                MCP live prices
+            </span>
+        </div>
+        <div class="p-6"
+             data-controller="async-load"
+             data-async-load-url-value="{{ path('event_ticket_estimation', {id: event.id}) }}">
+            <div class="space-y-4 animate-pulse">
+                <div class="grid grid-cols-4 gap-3">
+                    <div class="h-20 bg-gray-100 rounded-2xl"></div>
+                    <div class="h-20 bg-gray-100 rounded-2xl"></div>
+                    <div class="h-20 bg-gray-100 rounded-2xl"></div>
+                    <div class="h-20 bg-gray-100 rounded-2xl"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="h-48 bg-gray-100 rounded-2xl"></div>
+                    <div class="h-48 bg-gray-100 rounded-2xl"></div>
+                    <div class="h-48 bg-gray-100 rounded-2xl"></div>
+                </div>
+                <div class="h-24 bg-gray-100 rounded-xl"></div>
+            </div>
+        </div>
+    </div>
+
+    {# ── Routes to this POI (async via MCP) ── #}
+    <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-glass overflow-hidden border border-brand-light/30 mb-8">
+        <div class="bg-gradient-brand px-6 py-4 flex items-center gap-3">
+            <span class="text-xl">🚌</span>
+            <h2 class="text-lg font-bold text-white">Routes arriving at {{ event.location.poi.poiName }}</h2>
+            <span class="ml-auto inline-flex items-center gap-1.5 text-white/60 text-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                via 12go MCP
+            </span>
+        </div>
+        <div class="p-6"
+             data-controller="async-load"
+             data-async-load-url-value="{{ path('event_poi_routes', {id: event.id}) }}">
+            <div class="space-y-2 animate-pulse">
+                <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+                <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+                <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+            </div>
+        </div>
+    </div>
+
+    {# ── Detail cards ── #}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+        {# Event details #}
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30">
+            <div class="bg-gradient-brand px-6 py-4">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">📋 Event Details</h2>
+            </div>
+            <dl class="divide-y divide-gray-100">
+                <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                    <dt class="text-sm font-medium text-gray-500">ID</dt>
+                    <dd class="text-sm text-gray-800 font-mono">#{{ event.id }}</dd>
+                </div>
+                <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                    <dt class="text-sm font-medium text-gray-500">External ID</dt>
+                    <dd class="text-sm text-gray-800 font-mono break-all max-w-xs text-right">{{ event.externalId ?? '—' }}</dd>
+                </div>
+                <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                    <dt class="text-sm font-medium text-gray-500">Start</dt>
+                    <dd class="text-sm text-gray-800">{{ event.startDatetime|date('Y-m-d H:i') }}</dd>
+                </div>
+                <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                    <dt class="text-sm font-medium text-gray-500">Attendance</dt>
+                    <dd class="text-sm text-gray-800 font-semibold">
+                        {{ event.projectedAttendance is not null ? event.projectedAttendance|number_format : '—' }}
+                    </dd>
+                </div>
+                <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                    <dt class="text-sm font-medium text-gray-500">Category</dt>
+                    <dd>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-accent/10 text-brand-accent text-xs font-semibold">
+                            {{ event.eventCategory.name }}
+                        </span>
+                    </dd>
+                </div>
+                <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                    <dt class="text-sm font-medium text-gray-500">Provider</dt>
+                    <dd class="text-sm text-gray-800">{{ event.provider.providerName }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        {# Location & POI #}
+        <div class="flex flex-col gap-6">
+
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30">
+                <div class="bg-gradient-brand px-6 py-4">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">📍 Venue</h2>
+                </div>
+                <dl class="divide-y divide-gray-100">
+                    <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                        <dt class="text-sm font-medium text-gray-500">Name</dt>
+                        <dd class="text-sm text-gray-800 font-semibold text-right">{{ event.location.locationName }}</dd>
+                    </div>
+                    <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                        <dt class="text-sm font-medium text-gray-500">Coordinates</dt>
+                        <dd class="text-sm text-gray-800 font-mono">
+                            {{ event.location.latitude|number_format(5) }}, {{ event.location.longitude|number_format(5) }}
+                        </dd>
+                    </div>
+                    <div class="px-6 py-3">
+                        <a href="https://www.openstreetmap.org/?mlat={{ event.location.latitude }}&mlon={{ event.location.longitude }}#map=15/{{ event.location.latitude }}/{{ event.location.longitude }}"
+                           target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-1.5 text-brand-accent hover:text-brand-secondary text-sm font-medium transition-colors duration-200">
+                            Open in OpenStreetMap ↗
+                        </a>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30">
+                <div class="bg-gradient-brand px-6 py-4">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">🏙️ Point of Interest</h2>
+                </div>
+                <dl class="divide-y divide-gray-100">
+                    <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                        <dt class="text-sm font-medium text-gray-500">POI</dt>
+                        <dd class="text-sm text-gray-800 font-semibold">{{ event.location.poi.poiName }}</dd>
+                    </div>
+                    <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                        <dt class="text-sm font-medium text-gray-500">Country</dt>
+                        <dd class="text-sm text-gray-800 flex items-center gap-2">
+                            {{ event.location.poi.country.countryName }}
+                            <span class="text-xs text-gray-400 font-mono">({{ event.location.poi.country.countryIso1 ?? event.location.poi.country.countryIso2 ?? '?' }})</span>
+                        </dd>
+                    </div>
+                    <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                        <dt class="text-sm font-medium text-gray-500">POI centre</dt>
+                        <dd class="text-sm text-gray-800 font-mono">
+                            {{ event.location.poi.latitude|number_format(5) }}, {{ event.location.poi.longitude|number_format(5) }}
+                        </dd>
+                    </div>
+                    <div class="flex justify-between items-center px-6 py-3 hover:bg-brand-light/10 transition-colors">
+                        <dt class="text-sm font-medium text-gray-500">Radius</dt>
+                        <dd>
+                            <span class="inline-block px-3 py-1 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-semibold">
+                                {{ event.location.poi.radiusKm }} km
+                            </span>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+
+        </div>
+    </div>
+
+    {# ── Google Ads check (Claude + web search, async) ── #}
+    <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass border border-brand-light/30 px-6 py-5 mb-5"
+         data-controller="async-load"
+         data-async-load-url-value="{{ path('event_google_ads', {id: event.id}) }}">
+        <div class="flex gap-3 animate-pulse">
+            <div class="w-9 h-9 rounded-full bg-yellow-100 shrink-0"></div>
+            <div class="flex-1 space-y-2 pt-1">
+                <div class="h-3 bg-gray-200 rounded w-48"></div>
+                <div class="h-3 bg-gray-200 rounded w-full"></div>
+                <div class="h-3 bg-gray-200 rounded w-3/4"></div>
+            </div>
+        </div>
+    </div>
+
+    {# ── Transportation overview (Claude, async) ── #}
+    <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass border border-brand-light/30 px-6 py-5"
+         data-controller="async-load"
+         data-async-load-url-value="{{ path('event_transport_overview', {id: event.id}) }}">
+        <div class="flex gap-3 animate-pulse">
+            <div class="w-9 h-9 rounded-full bg-gray-200 shrink-0"></div>
+            <div class="flex-1 space-y-2 pt-1">
+                <div class="h-3 bg-gray-200 rounded w-40"></div>
+                <div class="h-3 bg-gray-200 rounded w-full"></div>
+                <div class="h-3 bg-gray-200 rounded w-5/6"></div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

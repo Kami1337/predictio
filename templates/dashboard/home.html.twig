@@ -1,0 +1,326 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Predictio Dashboard{% endblock %}
+
+{% block body %}
+    <!-- Hero -->
+    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-primary via-brand-secondary to-brand-accent text-white px-10 py-14 mb-10 shadow-2xl">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-white/50 mb-3">Powered by Travelier Group</p>
+            <h1 class="text-5xl font-extrabold leading-tight mb-4 text-white">Digitizing the last<br>fragmented industry in travel.</h1>
+            <p class="text-lg text-white/85 leading-relaxed mb-8">
+                Predictio bridges live event intelligence with ground transportation demand — converting attendance signals into bookable revenue opportunities across 120+ countries and 150+ operators.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-medium backdrop-blur-sm">$198B addressable market</span>
+                <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-medium backdrop-blur-sm">14M monthly platform visitors</span>
+                <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-medium backdrop-blur-sm">5 global brands</span>
+                <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-medium backdrop-blur-sm">Real-time demand signals</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pillars -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border border-brand-light/30 hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-2xl mb-3">🌐</p>
+            <p class="text-sm font-bold text-brand-primary mb-1 uppercase tracking-wide">Technology-First</p>
+            <p class="text-xs text-gray-500 leading-relaxed">Digitizing the last undigitized sector in travel with data-driven intelligence and predictive analytics.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border border-brand-light/30 hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-2xl mb-3">📡</p>
+            <p class="text-sm font-bold text-brand-primary mb-1 uppercase tracking-wide">Obsessed with Data</p>
+            <p class="text-xs text-gray-500 leading-relaxed">Every booking decision backed by real-time event signals, attendance forecasts, and transportation demand curves.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border border-brand-light/30 hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-2xl mb-3">🚌</p>
+            <p class="text-sm font-bold text-brand-primary mb-1 uppercase tracking-wide">Local × Global</p>
+            <p class="text-xs text-gray-500 leading-relaxed">Growing transportation businesses in developing markets by connecting local operators with a global inventory hub.</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border border-brand-light/30 hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-2xl mb-3">✨</p>
+            <p class="text-sm font-bold text-brand-primary mb-1 uppercase tracking-wide">Unforgettable Journeys</p>
+            <p class="text-xs text-gray-500 leading-relaxed">Seamlessly bridging event-driven travel demand with modern, tech-savvy travelers across every mode of transport.</p>
+        </div>
+    </div>
+
+    <!-- Error Alert -->
+    {% if loadError is not null %}
+        <div class="mb-6 p-4 bg-red-50/90 backdrop-blur-sm border-l-4 border-red-500 rounded-lg text-red-800 shadow-lg">
+            <strong>⚠️ Data is currently unavailable.</strong>
+            <div class="mt-2 text-sm text-red-700">{{ loadError }}</div>
+        </div>
+    {% endif %}
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Events Count Card -->
+        <div class="group relative bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border-l-4 border-brand-primary hover:shadow-glow-lg transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 text-sm font-medium mb-2">Total Events</p>
+                    <p class="text-4xl font-bold text-brand-primary">{{ stats.eventCount }}</p>
+                </div>
+                <div class="text-5xl opacity-20 group-hover:opacity-40 transition-opacity duration-500">📈</div>
+            </div>
+        </div>
+
+        <!-- Attendance Count Card -->
+        <div class="group relative bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border-l-4 border-brand-accent hover:shadow-glow-lg transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 text-sm font-medium mb-2">Events with Attendance</p>
+                    <p class="text-4xl font-bold text-brand-accent">{{ stats.knownAttendanceCount }}</p>
+                </div>
+                <div class="text-5xl opacity-20 group-hover:opacity-40 transition-opacity duration-500">👥</div>
+            </div>
+        </div>
+
+        <!-- Average Attendance Card -->
+        <div class="group relative bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass p-6 border-l-4 border-brand-secondary hover:shadow-glow-lg transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 text-sm font-medium mb-2">Average Attendance</p>
+                    <p class="text-4xl font-bold text-brand-secondary">{{ stats.attendanceAverage is not null ? stats.attendanceAverage : 'n/a' }}</p>
+                </div>
+                <div class="text-5xl opacity-20 group-hover:opacity-40 transition-opacity duration-500">📊</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 10 Events Card -->
+    <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30 mb-8">
+        <div class="p-6 pb-0">
+            <h2 class="text-2xl font-bold text-brand-primary mb-4 flex items-center gap-2">
+                🎟️ Top 10 Events
+            </h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gradient-brand text-white">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-semibold w-16">#</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold">Event</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold">Location</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold">POI</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold">Country</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold">Projected Attendance</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for event in topEvents %}
+                        <tr class="hover:bg-brand-light/20 transition-all duration-300 group">
+                            <td class="px-6 py-4 text-sm font-bold text-brand-primary">{{ loop.index }}</td>
+                            <td class="px-6 py-4 text-sm font-medium">
+                                <a href="{{ path('event_show', {id: event.id}) }}" class="text-brand-primary hover:text-brand-accent transition-colors duration-300">
+                                    {{ event.eventName ?? '—' }}
+                                </a>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-700">{{ event.locationName }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-700">{{ event.poiName }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-700 font-medium">{{ event.countryName }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-700">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-brand-light to-white border border-brand-accent/30 text-brand-primary text-sm font-semibold shadow-sm">
+                                    {{ event.projectedAttendance }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="px-6 py-12 text-center text-gray-500">
+                                No events with projected attendance available.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Top 10 Countries Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Top 10 Countries by Number of Events -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30">
+            <div class="p-6 pb-0">
+                <h2 class="text-2xl font-bold text-brand-primary mb-4 flex items-center gap-2">
+                    🏆 Top 10 Countries by Number of Events
+                </h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gradient-brand text-white">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold w-16">#</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Country</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Number of Events</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for country in topCountries %}
+                            <tr class="hover:bg-brand-light/20 transition-all duration-300 group">
+                                <td class="px-6 py-4 text-sm font-bold text-brand-primary">{{ loop.index }}</td>
+                                <td class="px-6 py-4 text-sm font-medium">
+                                    <a href="{{ path('dashboard_events', {country: country.countryId}) }}" class="text-brand-primary hover:text-brand-accent transition-colors duration-300">
+                                        {{ country.countryName }}
+                                    </a>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700">
+                                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-brand-light to-white border border-brand-accent/30 text-brand-primary text-sm font-semibold shadow-sm">
+                                        {{ country.eventCount }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="px-6 py-12 text-center text-gray-500">
+                                    No aggregated events available.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Top 10 Countries by Available Revenue (USD) -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30">
+            <div class="p-6 pb-0">
+                <h2 class="text-2xl font-bold text-brand-primary mb-4 flex items-center gap-2">
+                    💸 Top 10 Countries by Available Revenue (USD)
+                </h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gradient-brand text-white">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold w-16">#</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Country</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Transportation Spend (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for country in topCountriesBySpend %}
+                            <tr class="hover:bg-brand-light/20 transition-all duration-300 group">
+                                <td class="px-6 py-4 text-sm font-bold text-brand-primary">{{ loop.index }}</td>
+                                <td class="px-6 py-4 text-sm font-medium">
+                                    <a href="{{ path('dashboard_events', {country: country.countryId}) }}" class="text-brand-primary hover:text-brand-accent transition-colors duration-300">
+                                        {{ country.countryName }}
+                                    </a>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700">
+                                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-brand-light to-white border border-brand-accent/30 text-brand-primary text-sm font-semibold shadow-sm">
+                                        ${{ country.transportationSpendUsd|number_format(2, '.', ',') }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="px-6 py-12 text-center text-gray-500">
+                                    No transportation spend data available.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 10 POIs Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Top 10 POIs by Number of Events -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30">
+            <div class="p-6 pb-0">
+                <h2 class="text-2xl font-bold text-brand-primary mb-4 flex items-center gap-2">
+                    📍 Top 10 POIs by Number of Events
+                </h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gradient-brand text-white">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold w-16">#</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">POI</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Country</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Number of Events</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for poi in topPois %}
+                            <tr class="hover:bg-brand-light/20 transition-all duration-300 group">
+                                <td class="px-6 py-4 text-sm font-bold text-brand-primary">{{ loop.index }}</td>
+                                <td class="px-6 py-4 text-sm font-medium">
+                                    <a href="{{ path('dashboard_events', {poi: poi.poiId}) }}" class="text-brand-primary hover:text-brand-accent transition-colors duration-300">
+                                        {{ poi.poiName }}
+                                    </a>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700">{{ poi.countryName }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-700">
+                                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-brand-light to-white border border-brand-accent/30 text-brand-primary text-sm font-semibold shadow-sm">
+                                        {{ poi.eventCount }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                                    No aggregated events available.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Top 10 POIs by Available Revenue (USD) -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-glass overflow-hidden border border-brand-light/30">
+            <div class="p-6 pb-0">
+                <h2 class="text-2xl font-bold text-brand-primary mb-4 flex items-center gap-2">
+                    💵 Top 10 POIs by Available Revenue (USD)
+                </h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gradient-brand text-white">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold w-16">#</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">POI</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Country</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Transportation Spend (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for poi in topPoisBySpend %}
+                            <tr class="hover:bg-brand-light/20 transition-all duration-300 group">
+                                <td class="px-6 py-4 text-sm font-bold text-brand-primary">{{ loop.index }}</td>
+                                <td class="px-6 py-4 text-sm font-medium">
+                                    <a href="{{ path('dashboard_events', {poi: poi.poiId}) }}" class="text-brand-primary hover:text-brand-accent transition-colors duration-300">
+                                        {{ poi.poiName }}
+                                    </a>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700">{{ poi.countryName }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-700">
+                                    <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-brand-light to-white border border-brand-accent/30 text-brand-primary text-sm font-semibold shadow-sm">
+                                        ${{ poi.transportationSpendUsd|number_format(2, '.', ',') }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                                    No transportation spend data available.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
